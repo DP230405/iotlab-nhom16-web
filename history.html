@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử hệ thống - Nhóm 16</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h3>NHÓM <span>16</span></h3>
+
+        <div class="thong-tin-dau">
+            <span id="hienthivaitro">Đang tải...</span>
+            <button onclick="dangXuat()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="khung-chinh">
+
+        <section class="the">
+            <h2>Thông tin tài khoản</h2>
+
+            <div id="thongtintaikhoan">
+                <p>Đang tải thông tin...</p>
+            </div>
+        </section>
+
+        <section class="the">
+            <h2>Biểu đồ dữ liệu cảm biến</h2>
+
+            <canvas id="bieudo" width="600" height="280"></canvas>
+        </section>
+
+        <section class="the">
+            <h2>Lịch sử hoạt động</h2>
+
+            <div id="danhsachlog">
+                <p>Đang tải lịch sử...</p>
+            </div>
+        </section>
+
+        <section class="the" id="khungdanhsachuser" style="display:none;">
+            <h2>Danh sách tài khoản user</h2>
+
+            <div id="danhsachuser">
+                <p>Đang tải danh sách user...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <nav>
+        <a href="dashboard.html">Giám sát</a>
+        <a href="history.html" class="active">Lịch sử</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="firebase.js"></script>
+    <script src="history.js"></script>
+</body>
+</html>

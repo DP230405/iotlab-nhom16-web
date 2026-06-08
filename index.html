@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - Nhóm 16</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="trang-dang-nhap">
+
+    <div class="hop-dang-nhap">
+        <img src="img/logo.png" class="logo">
+
+        <h1>Nhóm 16</h1>
+        <p class="mo-ta">Hệ thống giám sát phòng thông minh</p>
+
+        <div class="nut-chuyen">
+            <button id="nutdangnhap" class="dang-chon" onclick="hienDangNhap()">Đăng nhập</button>
+            <button id="nutdangky" onclick="hienDangKy()">Đăng ký</button>
+        </div>
+
+        <div id="khungdangnhap">
+            <div class="o-nhap">
+                <input type="email" id="gmaildangnhap" placeholder="Gmail">
+            </div>
+
+            <div class="o-nhap">
+                <input type="password" id="matkhaudangnhap" placeholder="Mật khẩu">
+            </div>
+
+            <button class="nut-chinh" onclick="dangNhap()">Đăng nhập</button>
+        </div>
+
+        <div id="khungdangky" style="display: none;">
+            <div class="o-nhap">
+                <input type="text" id="hoten" placeholder="Họ tên">
+            </div>
+
+            <div class="o-nhap">
+                <input type="email" id="gmaildangky" placeholder="Gmail">
+            </div>
+
+            <div class="o-nhap">
+                <input type="text" id="sodienthoai" placeholder="Số điện thoại">
+            </div>
+
+            <div class="o-nhap">
+                <input type="password" id="matkhaudangky" placeholder="Mật khẩu">
+            </div>
+
+            <div class="o-nhap">
+                <input type="password" id="xacnhanmatkhau" placeholder="Xác nhận mật khẩu">
+            </div>
+
+            <div class="o-nhap o-ly-do">
+                <textarea id="lydodangky" placeholder="Lý do đăng ký tài khoản"></textarea>
+            </div>
+
+            <button class="nut-chinh" onclick="dangKy()">Đăng ký tài khoản</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="firebase.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

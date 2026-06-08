@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ thống giám sát phòng thông minh - Nhóm 16</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h3>NHÓM <span>16</span></h3>
+
+        <div class="thong-tin-dau">
+            <span id="hienthivaitro">Đang tải...</span>
+            <button onclick="dangXuat()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="khung-chinh">
+
+        <section class="the-lon">
+            <p class="nhan">TRẠNG THÁI PHÒNG</p>
+            <h1 id="trangthaiphong">Đang tải...</h1>
+            <p id="trangthainguoi">Trạng thái người: --</p>
+            <p id="trangthaiesp">ESP32: --</p>
+        </section>
+
+        <section class="luoi-the">
+            <div class="the-nho">
+                <p>Nhiệt độ</p>
+                <h2><span id="nhietdo">--</span> °C</h2>
+                <small id="trangthainhietdo">--</small>
+            </div>
+
+            <div class="the-nho">
+                <p>Độ ẩm</p>
+                <h2><span id="doam">--</span> %</h2>
+                <small id="trangthaidoam">--</small>
+            </div>
+
+            <div class="the-nho">
+                <p>Khí gas</p>
+                <h2><span id="khigas">--</span> ppm</h2>
+                <small id="trangthaikhigas">--</small>
+            </div>
+
+            <div class="the-nho">
+                <p>Cảnh báo</p>
+                <h2 id="canhbao">--</h2>
+                <small>LED / còi cảnh báo</small>
+            </div>
+        </section>
+
+        <section class="the" id="khunguser">
+            <h2>Tài khoản user</h2>
+            <p>Bạn đang là user thường. Bạn có thể xem dữ liệu hệ thống nhưng chưa có quyền điều khiển.</p>
+
+            <div id="khungguiyeucau">
+                <textarea id="lydonangcap" placeholder="Nhập lý do muốn nâng cấp lên admin"></textarea>
+                <button class="nut-chinh" onclick="guiYeuCauAdmin()">Yêu cầu nâng cấp admin</button>
+            </div>
+
+            <div id="khungtrangthaiyeucau" style="display:none;">
+                <p id="noidungtrangthaiyeucau"></p>
+            </div>
+
+            <div id="khungotp" style="display:none;">
+                <p>Mã OTP đã được gửi về Gmail của bạn.</p>
+                <input type="text" id="nhapotp" placeholder="Nhập mã OTP">
+                <p>Còn lại: <b id="demnguoc">120</b>s</p>
+                <button class="nut-chinh" onclick="xacNhanOtp()">Xác nhận OTP</button>
+                <button class="nut-phu" id="nutguilaiotp" onclick="guiLaiOtp()" style="display:none;">Gửi lại OTP</button>
+            </div>
+        </section>
+
+        <section class="the" id="khungadmin" style="display:none;">
+            <h2>Điều khiển và cài đặt ngưỡng</h2>
+
+            <div class="dong-cai-dat">
+                <label>Ngưỡng nhiệt độ: <b id="hiennguongnhietdo">35</b> °C</label>
+                <input type="range" min="20" max="60" value="35" id="nguongnhietdo" oninput="capNhatHienThiNguong()">
+            </div>
+
+            <div class="dong-cai-dat">
+                <label>Ngưỡng độ ẩm: <b id="hiennguongdoam">80</b> %</label>
+                <input type="range" min="0" max="100" value="80" id="nguongdoam" oninput="capNhatHienThiNguong()">
+            </div>
+
+            <div class="dong-cai-dat">
+                <label>Ngưỡng khí gas: <b id="hiennguongkhigas">700</b> ppm</label>
+                <input type="range" min="0" max="2000" value="700" id="nguongkhigas" oninput="capNhatHienThiNguong()">
+            </div>
+
+            <div class="hang-nut">
+                <button class="nut-chinh" onclick="luuCaiDat()">Lưu cài đặt</button>
+                <button class="nut-phu" onclick="batTatTuDong()">Bật/tắt tự động</button>
+                <button class="nut-phu" onclick="batTatCanhBaoThuCong()">Cảnh báo thủ công</button>
+                <button class="nut-do" onclick="resetCanhBao()">Reset cảnh báo</button>
+            </div>
+        </section>
+
+        <section class="the" id="khungduyetadmin" style="display:none;">
+            <h2>Duyệt yêu cầu nâng cấp admin</h2>
+            <div id="danhsachyeucau">
+                <p>Đang tải danh sách yêu cầu...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <nav>
+        <a href="dashboard.html" class="active">Giám sát</a>
+        <a href="history.html">Lịch sử</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="firebase.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
